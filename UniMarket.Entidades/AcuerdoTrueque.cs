@@ -15,7 +15,7 @@ namespace UniMarket.Entidades
         public string DescripcionOferta { get; set; }
         public bool ConfirmadoSolicitante { get; set; }
         public bool ConfirmadoDueno { get; set; }
-        public string EstadoEntrega { get; set; } = "En proceso"; // 'En proceso', 'Completado', 'Cancelado'
+        public string EstadoEntrega { get; set; } = "En proceso"; 
         public DateTime? FechaConfirmacion { get; set; }
 
         public bool EstaCompletado => ConfirmadoSolicitante && ConfirmadoDueno;

@@ -63,7 +63,7 @@ namespace UniMarket.Presentacion
             {
                 Panel fila = new Panel
                 {
-                    Width = Math.Max(420, flpItemsCarrito.ClientSize.Width - 40), // <--- AQUÍ VA ESA LÍNEA
+                    Width = Math.Max(420, flpItemsCarrito.ClientSize.Width - 40), 
                     Height = 75,
                     BackColor = Color.White,
                     Margin = new Padding(0, 0, 0, 8)
@@ -167,11 +167,11 @@ namespace UniMarket.Presentacion
 
         private void btnConfirmarCompra_Click_1(object sender, EventArgs e)
         {
-            // Copia de los productos, porque el carrito cambia mientras se procesa
+            
             var resultado = _solicitudService.EnviarCarrito(
                 _compradorId, CarritoService.ObtenerItems().ToList());
 
-            // Los productos enviados salen del carrito; los que fallaron se quedan
+            
             foreach (var publicacionId in resultado.Enviados)
                 CarritoService.Eliminar(publicacionId);
 

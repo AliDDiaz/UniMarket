@@ -32,6 +32,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmPrincipal2));
             this.btnPublicar = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.picMascot = new System.Windows.Forms.PictureBox();
             this.panel7 = new System.Windows.Forms.Panel();
             this.panel6 = new System.Windows.Forms.Panel();
             this.panel5 = new System.Windows.Forms.Panel();
@@ -50,10 +51,9 @@
             this.panelContenedor = new System.Windows.Forms.Panel();
             this.timerBot = new System.Windows.Forms.Timer(this.components);
             this.notifyIconBot = new System.Windows.Forms.NotifyIcon(this.components);
-            this.picMascot = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picMascot)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // btnPublicar
@@ -100,6 +100,18 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(225, 798);
             this.panel1.TabIndex = 0;
+            // 
+            // picMascot
+            // 
+            this.picMascot.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            this.picMascot.BackColor = System.Drawing.Color.Transparent;
+            this.picMascot.Image = ((System.Drawing.Image)(resources.GetObject("picMascot.Image")));
+            this.picMascot.Location = new System.Drawing.Point(3, 448);
+            this.picMascot.Name = "picMascot";
+            this.picMascot.Size = new System.Drawing.Size(207, 236);
+            this.picMascot.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picMascot.TabIndex = 15;
+            this.picMascot.TabStop = false;
             // 
             // panel7
             // 
@@ -311,18 +323,7 @@
             this.notifyIconBot.Icon = ((System.Drawing.Icon)(resources.GetObject("notifyIconBot.Icon")));
             this.notifyIconBot.Text = "notifyIcon1";
             this.notifyIconBot.Visible = true;
-            // 
-            // picMascot
-            // 
-            this.picMascot.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
-            this.picMascot.BackColor = System.Drawing.Color.Transparent;
-            this.picMascot.Image = ((System.Drawing.Image)(resources.GetObject("picMascot.Image")));
-            this.picMascot.Location = new System.Drawing.Point(3, 448);
-            this.picMascot.Name = "picMascot";
-            this.picMascot.Size = new System.Drawing.Size(207, 236);
-            this.picMascot.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picMascot.TabIndex = 15;
-            this.picMascot.TabStop = false;
+            this.notifyIconBot.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.notifyIconBot_MouseDoubleClick);
             // 
             // FrmPrincipal2
             // 
@@ -336,8 +337,8 @@
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.FrmPrincipal2_Load_1);
             this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picMascot)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }

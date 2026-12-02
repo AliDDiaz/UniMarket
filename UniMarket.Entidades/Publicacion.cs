@@ -21,7 +21,7 @@ namespace UniMarket.Entidades
         public string TruequeBusca { get; set; }
         public DateTime FechaPublicacion { get; set; } = DateTime.Now;
 
-        // Propiedades puente: mantienen compatibilidad con tus Forms actuales sin romper nada
+       
         public int VendedorId
         {
             get => Producto?.PropietarioId ?? 0;
@@ -46,7 +46,7 @@ namespace UniMarket.Entidades
             set { if (Producto == null) Producto = new Producto(); Producto.Imagen = value; }
         }
 
-        // Tus métodos de dominio originales intactos
+
         public bool AceptaVenta => Modalidad != ModalidadPublicacion.Trueque;
         public bool AceptaTrueque => Modalidad != ModalidadPublicacion.Venta;
 

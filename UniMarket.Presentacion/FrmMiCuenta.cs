@@ -16,8 +16,8 @@ namespace UniMarket.Presentacion
         private readonly Usuario _usuario;
         private readonly UsuarioService _service = new UsuarioService();
 
-        private byte[] _fotoActual;     // la que está guardada en la base de datos
-        private byte[] _fotoNueva;      // la que eligió pero aún no guarda
+        private byte[] _fotoActual;     
+        private byte[] _fotoNueva;      
         private bool _fotoCambiada;
 
         public FrmMiCuenta()
@@ -131,7 +131,7 @@ namespace UniMarket.Presentacion
 
         private void btnCancelar_Click(object sender, EventArgs e)
         {
-            CargarPerfil();          // descarta lo escrito y vuelve a los datos guardados
+            CargarPerfil();          
             ActivarEdicion(false);
         }
 
@@ -154,7 +154,7 @@ namespace UniMarket.Presentacion
                 try
                 {
                     byte[] bytes = File.ReadAllBytes(dialogo.FileName);
-                    MostrarFoto(bytes);      // si no es una imagen válida, falla aquí
+                    MostrarFoto(bytes);      
                     _fotoNueva = bytes;
                     _fotoCambiada = true;
                 }
@@ -267,7 +267,7 @@ namespace UniMarket.Presentacion
             MessageBox.Show("Tu cuenta fue desactivada. Se cerrará tu sesión.",
                 "Desactivar cuenta", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            // Cierra FrmPrincipal2 y le avisa a Program.cs que vuelva al Login
+            
             var principal = Parent != null ? Parent.FindForm() : null;
             if (principal != null)
             {
@@ -276,7 +276,7 @@ namespace UniMarket.Presentacion
             }
         }
 
-        // Cuadro pequeño para escribir la contraseña. Devuelve null si cancela.
+        
         private string PedirContrasena()
         {
             using (var dialogo = new Form())

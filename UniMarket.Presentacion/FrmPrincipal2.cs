@@ -59,7 +59,7 @@ namespace UniMarket.Presentacion
                 };
             }
         }
-        // Carga un formulario hijo dentro del panel central
+        
         private void AbrirFormularioEnPanel(Form formularioHijo)
         {
             if (formularioActivo != null)
@@ -77,7 +77,7 @@ namespace UniMarket.Presentacion
             formularioHijo.Show();
         }
 
-        // Abre el formulario de editar publicación dentro del panel central
+        
         public void AbrirEdicion(Publicacion publicacion)
         {
             AbrirFormularioEnPanel(new FrmPublicacion(_usuario, publicacion));
@@ -85,7 +85,7 @@ namespace UniMarket.Presentacion
 
         private async void FrmPrincipal2_Load_1(object sender, EventArgs e)
         {
-            // Contadores (campana y carrito) con forma circular
+            
             HacerCircular(lblBadgeBot);
             HacerCircular(lblBadgeCarrito);
 
@@ -107,7 +107,7 @@ namespace UniMarket.Presentacion
         private void FrmPrincipal2_FormClosed(object sender, FormClosedEventArgs e)
         {
             timerBot.Stop();
-            // El carrito es estático: se limpia para que no pase al siguiente usuario
+
             CarritoService.OnCarritoActualizado -= ActualizarBotonCarrito;
             CarritoService.Vaciar();
         }
@@ -133,7 +133,7 @@ namespace UniMarket.Presentacion
 
             if (confirmar == DialogResult.Yes)
             {
-                // Le avisa a Program.cs que debe volver a abrir el Login
+ 
                 DialogResult = DialogResult.Retry;
                 Close();
             }
@@ -168,18 +168,17 @@ namespace UniMarket.Presentacion
 
         private async Task RevisarNotificacionesBotAsync()
         {
-            if (_revisandoNotificaciones) return;   // ya hay una consulta en curso
+            if (_revisandoNotificaciones) return;   
             _revisandoNotificaciones = true;
 
             try
             {
                 int usuarioId = _usuario.Id;
 
-                // La consulta a la base de datos corre en otro hilo
                 var noLeidos = await Task.Run(() => _botService.RevisarNuevosMensajes(usuarioId));
 
-                // De aquí en adelante estamos de vuelta en el hilo de la interfaz
-                if (IsDisposed) return;   // el usuario pudo cerrar la ventana mientras esperaba
+            
+                if (IsDisposed) return;   
 
                 if (noLeidos.Count > 0)
                 {
@@ -224,6 +223,11 @@ namespace UniMarket.Presentacion
         }
 
         private void panelContenedor_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void notifyIconBot_MouseDoubleClick(object sender, MouseEventArgs e)
         {
 
         }

@@ -8,8 +8,7 @@ namespace UniMarket.Datos.DAO
 {
     public class PublicacionDAO : IPublicacionDAO
     {
-        // precio y trueque_busca vienen de sus tablas (LEFT JOIN: pueden no existir);
-        // la imagen es la primera foto del producto
+
         private const string SelectBase = @"
             SELECT pub.id, pub.producto_id, pr.propietario_id, pr.titulo, pr.descripcion,
                    (SELECT f.imagen FROM public.fotos_productos f
@@ -139,7 +138,7 @@ namespace UniMarket.Datos.DAO
                     {
                         try
                         {
-                            // 1. El producto (el objeto)
+                            
                             string sqlProd = @"INSERT INTO public.productos (propietario_id, titulo, descripcion)
                                                VALUES (@VendedorId, @Titulo, @Descripcion)
                                                RETURNING id";
@@ -151,10 +150,10 @@ namespace UniMarket.Datos.DAO
                                 productoId = Convert.ToInt32(cmd.ExecuteScalar());
                             }
 
-                            // 2. Su foto
+                            
                             GuardarFoto(con, tx, productoId, publicacion.Imagen);
 
-                            // 3. La publicación (cómo se ofrece)
+                            
                             string sqlPub = @"INSERT INTO public.publicaciones (producto_id, stock, modalidad)
                                               VALUES (@ProductoId, @Stock, @Modalidad)
                                               RETURNING id";
@@ -167,7 +166,7 @@ namespace UniMarket.Datos.DAO
                                 publicacionId = Convert.ToInt32(cmd.ExecuteScalar());
                             }
 
-                            // 4. Sus condiciones de venta y/o de trueque
+                            
                             GuardarCondiciones(con, tx, publicacionId, publicacion);
 
                             tx.Commit();
@@ -200,7 +199,7 @@ namespace UniMarket.Datos.DAO
                     {
                         try
                         {
-                            // Producto al que pertenece esta publicación
+                            
                             int productoId;
                             using (var cmd = new NpgsqlCommand(
                                 "SELECT producto_id FROM public.publicaciones WHERE id = @Id", con, tx))
@@ -212,7 +211,7 @@ namespace UniMarket.Datos.DAO
                                 productoId = Convert.ToInt32(resultado);
                             }
 
-                            // 1. Datos del producto
+                            
                             string sqlProd = @"UPDATE public.productos
                                                SET titulo = @Titulo, descripcion = @Descripcion
                                                WHERE id = @ProductoId";
@@ -223,10 +222,10 @@ namespace UniMarket.Datos.DAO
                                 cmd.ExecuteNonQuery();
                             }
 
-                            // 2. Foto
+                            
                             GuardarFoto(con, tx, productoId, publicacion.Imagen);
 
-                            // 3. Datos de la publicación
+                            
                             string sqlPub = @"UPDATE public.publicaciones
                                               SET stock = @Stock, modalidad = @Modalidad
                                               WHERE id = @Id";
@@ -238,7 +237,7 @@ namespace UniMarket.Datos.DAO
                                 cmd.ExecuteNonQuery();
                             }
 
-                            // 4. Condiciones (se crean o se borran según la modalidad nueva)
+                            
                             GuardarCondiciones(con, tx, publicacion.Id, publicacion);
 
                             tx.Commit();
@@ -329,7 +328,7 @@ namespace UniMarket.Datos.DAO
             }
         }
 
-        // Reemplaza la primera foto del producto, o la crea si no tenía
+        
         private void GuardarFoto(NpgsqlConnection con, NpgsqlTransaction tx, int productoId, byte[] imagen)
         {
             if (imagen == null || imagen.Length == 0) return;

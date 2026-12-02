@@ -8,7 +8,7 @@ namespace UniMarket.Datos.DAO
 {
     public class UsuarioDAO : IUsuarioDAO
     {
-        // La cuenta está en usuarios y los datos personales en perfiles_usuarios
+        
         private const string SelectBase = @"
             SELECT u.id, p.nombre, u.correo, p.telefono, u.contrasena,
                    u.activo, u.fecha_registro, p.foto
@@ -345,7 +345,7 @@ namespace UniMarket.Datos.DAO
                     {
                         try
                         {
-                            // 1. Rechazar solicitudes pendientes (como solicitante o como dueño del producto)
+                            
                             string sqlSolicitudes = @"UPDATE public.solicitudes
                                                       SET estado = 'Rechazada'
                                                       WHERE estado = 'Pendiente'
@@ -360,7 +360,7 @@ namespace UniMarket.Datos.DAO
                                 cmd.ExecuteNonQuery();
                             }
 
-                            // 2. Desactivar sus publicaciones
+                            
                             string sqlPublicaciones = @"UPDATE public.publicaciones
                                                         SET activo = false
                                                         WHERE producto_id IN
@@ -371,7 +371,7 @@ namespace UniMarket.Datos.DAO
                                 cmd.ExecuteNonQuery();
                             }
 
-                            // 3. Desactivar la cuenta
+                            
                             string sqlUsuario = @"UPDATE public.usuarios
                                                   SET activo = false
                                                   WHERE id = @Id AND activo = true";
@@ -398,7 +398,7 @@ namespace UniMarket.Datos.DAO
             }
         }
 
-        // usuarios ya no guarda el rol: por ahora todos son estudiantes
+        
         private Usuario Mapear(NpgsqlDataReader r) => new Usuario
         {
             Id = Convert.ToInt32(r["id"]),

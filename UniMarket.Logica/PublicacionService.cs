@@ -16,7 +16,7 @@ namespace UniMarket.Logica
         public PublicacionService(IPublicacionRepository repository)
             => _repository = repository;
 
-        // Constructor de conveniencia
+      
         public PublicacionService()
             : this(new PublicacionRepository(new PublicacionDAO())) { }
 
@@ -98,7 +98,7 @@ namespace UniMarket.Logica
             string truequeBusca = (publicacion.TruequeBusca ?? "").Trim();
             publicacion.TruequeBusca = truequeBusca == "" ? null : truequeBusca;
 
-            // Lo que la modalidad no usa, se descarta
+
             if (!publicacion.AceptaVenta)
                 publicacion.Precio = 0;
 

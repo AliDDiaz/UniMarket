@@ -10,13 +10,13 @@ namespace UniMarket.Logica
 {
     public class UsuarioService
     {
-        private const int MaxFotoBytes = 2 * 1024 * 1024; // 2 MB
+        private const int MaxFotoBytes = 2 * 1024 * 1024; 
         private readonly IUsuarioRepository _repository;
 
         public UsuarioService(IUsuarioRepository repository)
             => _repository = repository;
 
-        // Constructor de conveniencia
+        
         public UsuarioService()
             : this(new UsuarioRepository(new UsuarioDAO())) { }
 

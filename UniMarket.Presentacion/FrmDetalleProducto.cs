@@ -15,7 +15,7 @@ namespace UniMarket.Presentacion
         private readonly Publicacion _pub;
         private readonly Usuario _usuario;
         private readonly SolicitudService _solicitudes = new SolicitudService();
-        // Lo que el dueño eligió hacer desde el detalle (lo lee FrmPrincipal)
+        
         public AccionDetalle Accion { get; private set; } = AccionDetalle.Ninguna;
 
         public FrmDetalleProducto(Publicacion pub, Usuario usuario)
@@ -44,7 +44,7 @@ namespace UniMarket.Presentacion
             ConfigurarPropietario();
         }
 
-        // El apartado de trueque solo aparece si el vendedor lo activó
+        
         private void ConfigurarTrueque()
         {
             bool acepta = _pub.AceptaTrueque;
@@ -75,7 +75,7 @@ namespace UniMarket.Presentacion
             int cantidad = 1;
             string oferta = "";
 
-            // Si hay un error de validación, el cuadro vuelve a abrirse con lo escrito
+            
             while (true)
             {
                 if (!PedirPropuesta(ref cantidad, ref oferta))
@@ -99,7 +99,7 @@ namespace UniMarket.Presentacion
             }
         }
 
-        // Cuadro para escribir la propuesta. Devuelve false si el usuario cancela.
+        
         private bool PedirPropuesta(ref int cantidad, ref string oferta)
         {
             int maximo = Math.Max(1, _pub.Stock);
@@ -200,20 +200,20 @@ namespace UniMarket.Presentacion
             }
         }
 
-        // Si la publicación es del usuario, en lugar de proponer trueque ve Editar y Eliminar
+        
         private void ConfigurarPropietario()
         {
             if (!_pub.PerteneceA(_usuario.Id)) return;
 
             btnProponerTrueque.Visible = false;
 
-            // Garantiza espacio para la fila de botones
+            
             if (ClientSize.Height < 470)
                 ClientSize = new Size(ClientSize.Width, 470);
 
-            int y = ClientSize.Height - 56;   // siempre a 56 px del borde de abajo
+            int y = ClientSize.Height - 56; 
 
-            // Los dos botones se reparten el ancho del recuadro de descripción
+           
             int separacion = 10;
             int ancho = (txtDescripcion.Width - separacion) / 2;
             int x1 = txtDescripcion.Left;

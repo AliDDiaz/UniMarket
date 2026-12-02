@@ -74,8 +74,8 @@ namespace UniMarket.Presentacion
 
         private void EditarPublicacion(Publicacion publicacion)
         {
-            // El catálogo vive dentro de FrmPrincipal2: se le pide abrir la edición en su panel,
-            // así el menú de la izquierda sigue funcionando
+            
+            
             var principal = Parent?.FindForm() as FrmPrincipal2;
             if (principal != null)
             {
@@ -83,7 +83,7 @@ namespace UniMarket.Presentacion
                 return;
             }
 
-            // Respaldo si el catálogo se abre solo (sin la ventana principal)
+            
             using (var frm = new FrmPublicacion(_usuario.Id, publicacion))
             {
                 if (frm.ShowDialog() == DialogResult.OK)
@@ -213,7 +213,7 @@ namespace UniMarket.Presentacion
                         {
                             CarritoService.Agregar(pub, 1);
 
-                            // Feedback visual rápido en el mismo botón sin interrumpir con MessageBox
+                            
                             btnAgregar.Text = "✓ Agregado";
                             btnAgregar.BackColor = Color.FromArgb(46, 204, 113);
 
@@ -279,20 +279,20 @@ namespace UniMarket.Presentacion
             tarjetaElegida.BackColor = Color.FromArgb(237, 231, 255);
         }
 
-        // Efecto al pasar el mouse: la tarjeta se tiñe de lila suave
+        
         private static readonly Color ColorTarjetaHover = Color.FromArgb(238, 232, 252);
 
         private void ActivarHover(Panel card)
         {
             EventHandler entrar = (s, e) =>
             {
-                if (card.BackColor == Color.White)          // la seleccionada no cambia
+                if (card.BackColor == Color.White)          
                     card.BackColor = ColorTarjetaHover;
             };
 
             EventHandler salir = (s, e) =>
             {
-                // Pasar de la tarjeta a uno de sus hijos no cuenta como salir
+                
                 if (card.ClientRectangle.Contains(card.PointToClient(Cursor.Position)))
                     return;
 
@@ -320,18 +320,18 @@ namespace UniMarket.Presentacion
                 accion = detalle.Accion;
             }
 
-            // Se ejecuta después de cerrar el detalle, para no abrir un cuadro encima de otro
+            
             if (accion == AccionDetalle.Editar) EditarPublicacion(pub);
             else if (accion == AccionDetalle.Eliminar) EliminarPublicacion(pub);
         }
 
-        // Calcula cuántas columnas caben y reparte el ancho entre ellas
+        
         private int CalcularAnchoTarjeta()
         {
-            const int margen = 24;          // 12 a cada lado de la tarjeta
+            const int margen = 24;          
             const int anchoMinimo = 230;
 
-            // Si todavía no hay barra de desplazamiento, se reserva su espacio para que no empuje las tarjetas
+            
             int barra = flpCatalogo.VerticalScroll.Visible ? 0 : SystemInformation.VerticalScrollBarWidth;
             int disponible = flpCatalogo.ClientSize.Width - flpCatalogo.Padding.Horizontal - barra;
             if (disponible < anchoMinimo + margen) return anchoMinimo;

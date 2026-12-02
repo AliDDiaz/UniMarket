@@ -30,7 +30,7 @@ namespace UniMarket.Logica
             _notificaciones = new NotificacionesService();
         }
 
-        // Constructor de conveniencia
+    
         public SolicitudService()
             : this(new SolicitudCompraRepository(new SolicitudCompraDAO()),
                    new PublicacionRepository(new PublicacionDAO()),
@@ -115,7 +115,7 @@ namespace UniMarket.Logica
             return nuevaSolicitudId;
         }
 
-        // Envía cada producto del carrito por separado: un fallo no detiene a los demás
+
         public ResultadoEnvioCarrito EnviarCarrito(int compradorId, IEnumerable<ItemCarrito> items)
         {
             var resultado = new ResultadoEnvioCarrito();
@@ -256,8 +256,8 @@ namespace UniMarket.Logica
 
     public class ResultadoEnvioCarrito
     {
-        public List<int> Enviados { get; } = new List<int>();     // ids de las publicaciones enviadas
-        public List<string> Fallidos { get; } = new List<string>(); // "Producto: motivo"
+        public List<int> Enviados { get; } = new List<int>();   
+        public List<string> Fallidos { get; } = new List<string>(); 
     }
 
 

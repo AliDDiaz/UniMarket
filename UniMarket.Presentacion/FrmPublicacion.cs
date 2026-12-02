@@ -15,14 +15,14 @@ namespace UniMarket.Presentacion
         private readonly Publicacion _publicacion;
         private byte[] _imagenSeleccionada = null;
 
-        // Constructor recomendado (recibe Usuario para poder regresar al catálogo incrustado)
+        
         public FrmPublicacion(Usuario usuario, Publicacion publicacion = null)
             : this(usuario.Id, publicacion)
         {
             _usuario = usuario;
         }
 
-        // Constructor compatible con int usuarioId
+        
         public FrmPublicacion(int usuarioId, Publicacion publicacion = null)
         {
             InitializeComponent();

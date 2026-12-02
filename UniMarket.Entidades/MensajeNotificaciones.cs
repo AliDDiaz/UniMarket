@@ -12,7 +12,7 @@ namespace UniMarket.Entidades
         public int UsuarioId { get; set; }
         public string Titulo { get; set; }
         public string Mensaje { get; set; }
-        public string Tipo { get; set; } // 'OFERTA_RECIBIDA', 'OFERTA_ACEPTADA', 'OFERTA_RECHAZADA'
+        public string Tipo { get; set; } 
         public int? SolicitudId { get; set; }
         public bool Leido { get; set; }
         public DateTime Fecha { get; set; }

@@ -12,7 +12,7 @@ namespace UniMarket.Logica
         private const string ModeloPorDefecto = "gemini-3.5-flash-lite";
 
 
-        // Nombre del botón del menú donde se ven las solicitudes (un solo lugar para cambiarlo)
+        
         private const string BotonSolicitudes = "MIS SOLICITUDES";
 
         private const string Sistema =

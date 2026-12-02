@@ -16,12 +16,12 @@ namespace UniMarket.Logica
             _notificaciones = notificaciones;
         }
             
-        // Constructor de conveniencia
+        
         public NotificacionesService()
             : this(new NotificacionesRepository(new NotificacionesDAO()))
         { }
 
-        // Avisa al vendedor cuando recibe una oferta de compra
+        
         public void NotificarNuevaOferta(int vendedorId, string nombreComprador,
             string tituloProducto, int cantidad, decimal totalOferta, int? solicitudId = null)
         {
@@ -35,11 +35,11 @@ namespace UniMarket.Logica
             });
         }
 
-        // Avisa al vendedor cuando recibe una propuesta de trueque
+        
         public void NotificarNuevaPropuestaTrueque(int vendedorId, string nombreComprador,
             string tituloProducto, int cantidad, string oferta, int? solicitudId = null)
         {
-            // La tarjeta de notificación tiene poco espacio: se acorta la oferta
+            
             string resumen = oferta.Length > 100 ? oferta.Substring(0, 100) + "…" : oferta;
 
             Guardar(new MensajeNotificaciones
@@ -53,7 +53,7 @@ namespace UniMarket.Logica
             });
         }
 
-        // Avisa al comprador si el vendedor aceptó o rechazó su solicitud (compra o trueque)
+        
         public void NotificarRespuestaOferta(int compradorId, string tituloProducto,
             bool aceptada, int? solicitudId = null, bool esTrueque = false)
         {
@@ -94,8 +94,7 @@ namespace UniMarket.Logica
         public void MarcarComoLeidos(int usuarioId)
             => _notificaciones.MarkAllAsRead(usuarioId);
 
-        // Una notificación fallida NO debe tumbar la operación principal
-        // (la solicitud ya quedó guardada), pero sí deja rastro del error.
+  
         private void Guardar(MensajeNotificaciones mensaje)
         {
             try

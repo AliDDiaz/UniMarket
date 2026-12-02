@@ -22,7 +22,7 @@ namespace UniMarket.Datos.DAO
                     {
                         try
                         {
-                            // 1. La solicitud (datos comunes a compra y trueque)
+                            
                             string sqlSolicitud = @"INSERT INTO public.solicitudes (publicacion_id, solicitante_id, cantidad, tipo)
                                             VALUES (@PublicacionId, @SolicitanteId, @Cantidad, @Tipo)
                                             RETURNING id";
@@ -36,7 +36,7 @@ namespace UniMarket.Datos.DAO
                                 solicitudId = Convert.ToInt32(cmd.ExecuteScalar());
                             }
 
-                            // 2. Si es una compra, su precio unitario
+                            
                             if (s.Tipo == TipoSolicitud.Compra)
                             {
                                 string sqlCompra = @"INSERT INTO public.solicitudes_compra (id_solicitud, precio_unitario)
@@ -49,7 +49,7 @@ namespace UniMarket.Datos.DAO
                                 }
                             }
 
-                            // 3. Si es un trueque, el detalle de la oferta
+                            
                             if (s.EsTrueque)
                             {
                                 string sqlTrueque = @"INSERT INTO public.trueques (solicitud_id, producto_ofrecido_id, descripcion_oferta)

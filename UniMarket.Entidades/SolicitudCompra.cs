@@ -19,10 +19,10 @@ namespace UniMarket.Entidades
         public EstadoSolicitud Estado { get; set; }
         public DateTime Fecha { get; set; }
 
-        // Relación 1 a 1 con la nueva tabla 'trueques'
+        
         public AcuerdoTrueque Trueque { get; set; } = new AcuerdoTrueque();
 
-        // Propiedades puente: mantienen 100% compatibles tus Forms actuales
+        
         public int CompradorId
         {
             get => SolicitanteId;
@@ -39,7 +39,7 @@ namespace UniMarket.Entidades
             }
         }
 
-        // Tus propiedades calculadas originales
+        
         public bool EsTrueque => Tipo == TipoSolicitud.Trueque;
         public bool EstaPendiente => Estado == EstadoSolicitud.Pendiente;
         public bool TruequeConfirmado => EsTrueque && (Trueque?.EstaCompletado ?? false);

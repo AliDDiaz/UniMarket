@@ -50,11 +50,17 @@
             this.lblTrueque = new System.Windows.Forms.Label();
             this.txtTrueque = new System.Windows.Forms.TextBox();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.pnlConsejos = new System.Windows.Forms.Panel();
+            this.lblConsejosTexto = new System.Windows.Forms.Label();
+            this.lblConsejosTitulo = new System.Windows.Forms.Label();
+            this.picFondo = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.pbFoto)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             this.panel1.SuspendLayout();
+            this.pnlConsejos.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFondo)).BeginInit();
             this.SuspendLayout();
             // 
             // lblTitulo
@@ -155,25 +161,24 @@
             this.btnGuardar.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(63)))), ((int)(((byte)(214)))));
             this.btnGuardar.FlatAppearance.BorderSize = 0;
             this.btnGuardar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnGuardar.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnGuardar.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnGuardar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(63)))), ((int)(((byte)(214)))));
-            this.btnGuardar.Location = new System.Drawing.Point(285, 390);
+            this.btnGuardar.Location = new System.Drawing.Point(213, 389);
             this.btnGuardar.Name = "btnGuardar";
-            this.btnGuardar.Size = new System.Drawing.Size(92, 46);
+            this.btnGuardar.Size = new System.Drawing.Size(272, 53);
             this.btnGuardar.TabIndex = 8;
-            this.btnGuardar.Text = "Guardar";
+            this.btnGuardar.Text = "Publicar Producto";
             this.btnGuardar.UseVisualStyleBackColor = false;
             this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
             // 
             // label1
             // 
-            this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 28F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(31)))), ((int)(((byte)(154)))));
-            this.label1.Location = new System.Drawing.Point(549, 66);
+            this.label1.Location = new System.Drawing.Point(499, 72);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(360, 54);
+            this.label1.Size = new System.Drawing.Size(537, 60);
             this.label1.TabIndex = 11;
             this.label1.Text = "Publicar Producto";
             // 
@@ -181,11 +186,11 @@
             // 
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.Transparent;
-            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(63)))), ((int)(((byte)(214)))));
-            this.label2.Location = new System.Drawing.Point(508, 146);
+            this.label2.Location = new System.Drawing.Point(463, 160);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(397, 20);
+            this.label2.Size = new System.Drawing.Size(499, 25);
             this.label2.TabIndex = 12;
             this.label2.Text = "Completa la información del artículo que deseas publicar";
             // 
@@ -203,7 +208,7 @@
             // pictureBox3
             // 
             this.pictureBox3.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.pictureBox3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(231)))), ((int)(((byte)(251)))));
+            this.pictureBox3.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
             this.pictureBox3.Location = new System.Drawing.Point(30, 131);
             this.pictureBox3.Name = "pictureBox3";
@@ -215,7 +220,7 @@
             // pictureBox4
             // 
             this.pictureBox4.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.pictureBox4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(231)))), ((int)(((byte)(251)))));
+            this.pictureBox4.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox4.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox4.Image")));
             this.pictureBox4.Location = new System.Drawing.Point(30, 188);
             this.pictureBox4.Name = "pictureBox4";
@@ -227,7 +232,7 @@
             // pictureBox5
             // 
             this.pictureBox5.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.pictureBox5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(231)))), ((int)(((byte)(251)))));
+            this.pictureBox5.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox5.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox5.Image")));
             this.pictureBox5.Location = new System.Drawing.Point(30, 79);
             this.pictureBox5.Name = "pictureBox5";
@@ -328,20 +333,68 @@
             this.panel1.Size = new System.Drawing.Size(739, 488);
             this.panel1.TabIndex = 20;
             // 
+            // pnlConsejos
+            // 
+            this.pnlConsejos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(231)))), ((int)(((byte)(251)))));
+            this.pnlConsejos.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlConsejos.Controls.Add(this.lblConsejosTexto);
+            this.pnlConsejos.Controls.Add(this.lblConsejosTitulo);
+            this.pnlConsejos.Location = new System.Drawing.Point(346, 719);
+            this.pnlConsejos.Name = "pnlConsejos";
+            this.pnlConsejos.Size = new System.Drawing.Size(591, 108);
+            this.pnlConsejos.TabIndex = 22;
+            // 
+            // lblConsejosTexto
+            // 
+            this.lblConsejosTexto.AutoSize = true;
+            this.lblConsejosTexto.BackColor = System.Drawing.Color.Transparent;
+            this.lblConsejosTexto.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblConsejosTexto.ForeColor = System.Drawing.Color.Indigo;
+            this.lblConsejosTexto.Location = new System.Drawing.Point(20, 38);
+            this.lblConsejosTexto.Name = "lblConsejosTexto";
+            this.lblConsejosTexto.Size = new System.Drawing.Size(410, 63);
+            this.lblConsejosTexto.TabIndex = 1;
+            this.lblConsejosTexto.Text = "• Usa una foto clara y bien iluminada.\n• Describe el estado del producto y sus ca" +
+    "racterísticas.\n• Si aceptas trueque, di exactamente qué buscas a cambio.";
+            // 
+            // lblConsejosTitulo
+            // 
+            this.lblConsejosTitulo.AutoSize = true;
+            this.lblConsejosTitulo.BackColor = System.Drawing.Color.Transparent;
+            this.lblConsejosTitulo.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblConsejosTitulo.ForeColor = System.Drawing.Color.Indigo;
+            this.lblConsejosTitulo.Location = new System.Drawing.Point(20, 10);
+            this.lblConsejosTitulo.Name = "lblConsejosTitulo";
+            this.lblConsejosTitulo.Size = new System.Drawing.Size(260, 25);
+            this.lblConsejosTitulo.TabIndex = 0;
+            this.lblConsejosTitulo.Text = "Consejos para vender mejor";
+            // 
+            // picFondo
+            // 
+            this.picFondo.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.picFondo.Image = ((System.Drawing.Image)(resources.GetObject("picFondo.Image")));
+            this.picFondo.Location = new System.Drawing.Point(0, 0);
+            this.picFondo.Name = "picFondo";
+            this.picFondo.Size = new System.Drawing.Size(1680, 944);
+            this.picFondo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.picFondo.TabIndex = 23;
+            this.picFondo.TabStop = false;
+            // 
             // FrmPublicacion
             // 
             this.AcceptButton = this.btnGuardar;
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkOrchid;
-            this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1680, 944);
+            this.Controls.Add(this.pnlConsejos);
             this.Controls.Add(this.btnSubirFoto);
             this.Controls.Add(this.pbFoto);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.panel1);
+            this.Controls.Add(this.picFondo);
             this.Cursor = System.Windows.Forms.Cursors.Arrow;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MaximizeBox = false;
@@ -356,6 +409,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            this.pnlConsejos.ResumeLayout(false);
+            this.pnlConsejos.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFondo)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -384,5 +440,9 @@
         private System.Windows.Forms.Label lblTrueque;
         private System.Windows.Forms.TextBox txtTrueque;
         private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel pnlConsejos;
+        private System.Windows.Forms.Label lblConsejosTexto;
+        private System.Windows.Forms.Label lblConsejosTitulo;
+        private System.Windows.Forms.PictureBox picFondo;
     }
 }
